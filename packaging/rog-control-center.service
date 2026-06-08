@@ -1,0 +1,13 @@
+[Unit]
+Description=ROG Linux Control Center
+After=graphical-session-started.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/share/rog-cc/rogcc
+Restart=on-failure
+RestartSec=3s
+
+[Install]
+WantedBy=graphical-session.target

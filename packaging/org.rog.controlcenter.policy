@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <action id="org.rog.controlcenter.write-sysfs">
+    <description>Write privileged sysfs values for ROG Control Center</description>
+    <message>Authentication is required to modify hardware settings for ROG Control Center</message>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/rogcc-sysfs-writer</annotate>
+    <annotate key="org.freedesktop.policykit.exec.allow_gui">true</annotate>
+    <defaults>
+      <allow_inactive>auth_admin_keep</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+  </action>
+</policyconfig>

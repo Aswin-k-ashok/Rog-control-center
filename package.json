@@ -1,0 +1,30 @@
+{
+  "name": "rog-linux-control-center",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build:frontend": "tsc --noEmit && vite build",
+    "build:helper": "cargo build --manifest-path src-tauri/Cargo.toml --release --bin rogcc-sysfs-writer",
+    "dev:helper": "cargo build --manifest-path src-tauri/Cargo.toml --bin rogcc-sysfs-writer",
+    "tauri": "tauri",
+    "pretauri:dev": "npm run dev:helper",
+    "tauri:dev": "tauri dev",
+    "start": "npm run tauri:dev",
+    "build": "npm run build:helper && tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0",
+    "typescript": "^5.3.0",
+    "vite": "^5.0.0",
+    "@vitejs/plugin-react": "^4.0.0",
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0"
+  },
+  "dependencies": {
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "@tauri-apps/api": "^2.0.0"
+  }
+}
